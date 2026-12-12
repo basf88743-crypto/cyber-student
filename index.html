@@ -300,6 +300,108 @@ async function loadSharedMaterials() {
 }
 
 loadSharedMaterials();
+ const cyberDb = window.supabase.createClient(
+  "https://xvqvvevppsvukctupyzf.supabase.co",
+  "sb_publishable_Tzj0gYmb4XRjuM2xbYKWpw_CEcDTYiw"
+);
+
+const founderId = "79f1b3ac-ea35-426c-9fb5-f0f439a57850";
+
+async function founderLogin(){
+  try{
+    const email=document.getElementById("founderEmail").value.trim();
+    const password=document.getElementById("founderPassword").value;
+    const {data,error}=await cyberDb.auth.signInWithPassword({email,password});
+    if(error) throw error;
+
+    if(data.user.id!==founderId){
+      await cyberDb.auth.signOut();
+      alert("هذا الحساب ليس حساب المؤسس.");
+      return;
+    }
+
+    document.getElementById("founderStatus").textContent=
+      "تم تسجيل دخول المؤسس بنجاح.";
+    alert("تم تسجيل الدخول بنجاح.");
+  }catch(error){
+    alert("تعذر تسجيل الدخول. تأكد من الاتصال وبيانات الحساب.");
+  }
+}
+
+async function publishMaterial(){
+  try{
+    const {data:userData,error:authError}=await cyberDb.auth.getUser();
+    if(authError || !userData.user || userData.user.id!==founderId){
+      alert("سجّل دخول المؤسس أولاً.");
+      return;
+    }
+
+    const file=document.getElementById("pdfFile").files[0];
+    const title=document.getElementById("mtitle").value.trim();
+    const subject=document.getElementById("msubject").value.trim();
+
+    if(!file || !title || !subject){
+      alert("اختار ملف PDF واكتب عنوان الملزمة واسم المادة.");
+      return;
+    }
+    if(file.type!=="application/pdf"){
+      alert("اختار ملف PDF فقط.");
+      return;
+    }
+
+    const path=Date.now()+"-"+file.name.replace(/[^\w.-]/g,"_");
+    const {error:uploadError}=await cyberDb.storage
+      .from("student-materials").upload(path,file,{contentType:"application/pdf"});
+
+    if(uploadError) throw uploadError;
+
+    const {data:urlData}=cyberDb.storage
+      .from("student-materials").getPublicUrl(path);
+
+    const {error:insertError}=await cyberDb.from("materials").insert({
+      title,
+      subject,
+      content:document.getElementById("mcontent").value.trim(),
+      file_url:urlData.publicUrl
+    });
+
+    if(insertError){
+      await cyberDb.storage.from("student-materials").remove([path]);
+      throw insertError;
+    }
+
+    alert("تم رفع الملزمة للطلاب بنجاح.");
+    document.getElementById("pdfFile").value="";
+    await loadSharedMaterials();
+  }catch(error){
+    alert("تعذر رفع الملزمة. تحقق من الاتصال والصلاحيات.");
+  }
+}
+
+async function loadSharedMaterials(){
+  try{
+    const {data,error}=await cyberDb.from("materials")
+      .select("*").order("created_at",{ascending:false});
+    if(error) throw error;
+
+    const local=JSON.parse(localStorage.getItem("cs_materials")||"[]");
+    const shared=(data||[]).map(m=>({
+      phase:"الأولى",
+      type:"نظري",
+      subject:m.subject||"",
+      title:m.title||"",
+      link:m.file_url||"",
+      content:m.content||""
+    }));
+
+    materials=[...shared,...local];
+    renderMaterials();
+  }catch(error){
+    console.error(error);
+  }
+}
+
+loadSharedMaterials();
 </script>
 </body>
 </html>
