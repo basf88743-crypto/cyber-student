@@ -1,0 +1,10 @@
+{
+  "name": "الأمن السيبراني - جامعة الفرات الأوسط التقنية",
+  "short_name": "الأمن السيبراني",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070d19",
+  "theme_color": "#0c172e",
+  "dir": "rtl",
+  "lang": "ar"
+}
