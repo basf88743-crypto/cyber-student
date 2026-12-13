@@ -270,36 +270,7 @@ if('Notification' in window&&Notification.permission==='granted')setInterval(che
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const cyberDb = window.supabase.createClient(
-  "https://xvqvvevppsvukctupyzf.supabase.co",
-  "sb_publishable_Tzj0gYmb4XRjuM2xbYKWpw_CEcDTYiw"
-);
 
-async function loadSharedMaterials() {
-  const { data, error } = await cyberDb
-    .from("materials")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  const local = JSON.parse(localStorage.getItem("cs_materials") || "[]");
-
-  const shared = (data || []).map(m => ({
-    phase: "الأولى",
-    type: "نظري",
-    subject: m.subject || "",
-    title: m.title || "",
-    link: m.file_url || "",
-    content: m.content || ""
-  }));
-
-  materials = [...shared, ...local];
-  renderMaterials();
-}
 
 loadSharedMaterials();
  const cyberDb = window.supabase.createClient(
