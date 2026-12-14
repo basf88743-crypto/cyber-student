@@ -1,30 +1,23 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#071b36">
 <title>Cyber Student</title>
 <style>
- .university{
-  color:#45e1f0;
-  font-size:15px;
-  text-align:center;
-  margin:5px 0;
-  font-weight:bold;
- }
 *{box-sizing:border-box}
 body{margin:0;background:#071b36;color:#f4f7ff;font-family:Tahoma,Arial,sans-serif}
-header{text-align:center;padding:28px 15px;background:linear-gradient(145deg,#102e55,#071326)}
-.logo{width:100px;height:100px;margin:auto;border:2px solid #39d5e8;border-radius:28px;display:grid;place-items:center;background:#0b2443}
-.logo svg{width:72px}
-h1{font-size:25px;margin:14px 0 5px;color:#55e3f2}
+header{text-align:center;padding:25px 15px;background:linear-gradient(145deg,#102e55,#071326)}
+.logo{width:92px;height:92px;margin:auto;border:2px solid #39d5e8;border-radius:25px;display:grid;place-items:center;background:#0b2443}
+.logo svg{width:68px}
+.university{color:#45e1f0;font-size:15px;text-align:center;margin:5px 0;font-weight:bold}
+h1{font-size:25px;margin:12px 0 5px;color:#55e3f2}
 .sub{color:#d8e7f5;font-size:14px}
-.creator{color:#55e3f2;margin-top:18px;font-weight:bold}
+.creator{color:#55e3f2;margin-top:16px;font-weight:bold}
 main{max-width:760px;margin:auto;padding:14px}
-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 18px}
-button,.tab{border:0;border-radius:10px;padding:13px;background:#16436b;color:white;font-size:14px;cursor:pointer}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 18px}
+button{border:0;border-radius:10px;padding:13px;background:#16436b;color:white;font-size:14px;cursor:pointer}
 button:active{opacity:.8}
 section{display:none;background:#102744;border:1px solid #24486b;border-radius:15px;padding:16px;margin-bottom:15px}
 section.active{display:block}
@@ -33,47 +26,50 @@ h3{font-size:16px;color:#d9f7ff}
 input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #42617f;border-radius:9px;background:#071b36;color:white;font-size:15px}
 textarea{min-height:95px}
 .item{background:#183858;border-radius:10px;padding:12px;margin:8px 0;overflow-wrap:anywhere}
-.small{font-size:12px;color:#b9cce0}
+.small{font-size:12px;color:#b9cce0;line-height:1.8}
 .danger{background:#743b49}
 .primary{background:#087e91;width:100%;margin-top:6px}
 a{color:#62e7f5}
+label{display:block;color:#d9f7ff;font-size:14px}
 footer{text-align:center;color:#9bb4cc;padding:20px;font-size:12px}
+.hidden{display:none!important}
+.status{white-space:pre-wrap;line-height:1.8}
+@media(min-width:600px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <header>
  <div class="logo">
-  <svg viewBox="0 0 100 100" fill="none">
+  <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
    <path d="M50 7L84 20V47C84 68 69 84 50 94C31 84 16 68 16 47V20L50 7Z" stroke="#45e1f0" stroke-width="5"/>
    <path d="M50 26L67 33V48C67 59 60 68 50 74C40 68 33 59 33 48V33L50 26Z" stroke="#fff" stroke-width="3"/>
    <path d="M41 49L47 55L60 41" stroke="#45e1f0" stroke-width="4" stroke-linecap="round"/>
   </svg>
  </div>
  <div class="university">جامعة الفرات الأوسط التقنية</div>
-<div class="university">النجف الأشرف</div>
+ <div class="university">النجف الأشرف</div>
  <h1>Cyber Student</h1>
  <div class="sub">تقنيات هندسة الأمن السيبراني</div>
  <div class="creator">أنشأه المهندس علي عباس</div>
 </header>
 
 <main>
-<nav>
- <button onclick="show('home')">الرئيسية</button>
- <button onclick="show('subjects')">المواد الدراسية</button>
- <button onclick="show('materials')">الملازم والمحاضرات</button>
- <button onclick="show('schedule')">الجدول والتنبيهات</button>
- <button onclick="show('assistant')">مساعد الطالب</button>
- <button onclick="show('account')">حساب الطالب</button>
+<nav aria-label="القائمة الرئيسية">
+ <button type="button" onclick="show('home')">الرئيسية</button>
+ <button type="button" onclick="show('subjects')">المواد الدراسية</button>
+ <button type="button" onclick="show('materials')">الملازم والمحاضرات</button>
+ <button type="button" onclick="show('schedule')">الجدول والتنبيهات</button>
+ <button type="button" onclick="show('assistant')">مساعد الطالب</button>
+ <button type="button" onclick="show('account')">حساب الطالب</button>
 </nav>
 
 <section id="home" class="active">
  <h2>أهلاً بك في Cyber Student</h2>
- <p>منصتك الدراسية لطلبة قسم هندسة تقنيات الأمن السيبراني.</p>
+ <p>منصتك الدراسية لطلبة قسم تقنيات هندسة الأمن السيبراني.</p>
  <div class="item">المرحلة الأولى: متاحة</div>
  <div class="item">المرحلة الثانية: جاهزة لإضافة موادها لاحقاً</div>
- <p class="small">يمكنك إضافة الملازم والمحاضرات والجدول من داخل التطبيق.</p>
+ <p class="small">تُنظّم الملازم حسب المرحلة ونوع المادة والشعبة العملية. النظري مشترك، والعملي بأربع شعب.</p>
 </section>
 
 <section id="subjects">
@@ -89,167 +85,365 @@ footer{text-align:center;color:#9bb4cc;padding:20px;font-size:12px}
 <section id="materials">
  <h2>إضافة ملزمة أو محاضرة</h2>
  <h3>دخول المؤسس</h3>
-<input id="founderEmail" type="email" placeholder="البريد الإلكتروني">
-<input id="founderPassword" type="password" placeholder="كلمة المرور">
-<button class="primary" onclick="founderLogin()">دخول</button>
-<p id="founderStatus"></p>
- <label>المرحلة</label>
- <select id="mphase"><option>الأولى</option><option>الثانية</option></select>
- <label>نوع المادة</label>
- <label>الشعبة العملية</label>
-<select id="mgroup">
- <option value="">نظري - مشترك</option>
- <option value="الأولى">الشعبة الأولى</option>
- <option value="الثانية">الشعبة الثانية</option>
- <option value="الثالثة">الشعبة الثالثة</option>
- <option value="الرابعة">الشعبة الرابعة</option>
-</select>
- <select id="mtype"><option>نظري</option><option>عملي</option></select>
- <label>اسم المادة</label>
- <input id="msubject" placeholder="اكتب اسم المادة">
- <label>عنوان الملزمة أو المحاضرة</label>
- <input id="mtitle" placeholder="عنوان الملف"> 
- <label>اختيار ملف الملزمة PDF</label>
-<input id="pdfFile" type="file" accept="application/pdf">
-<button class="primary" onclick="publishMaterial()">رفع الملزمة للطلاب</button>
- <label>رابط الملف (اختياري)</label>
- <input id="mlink" placeholder="رابط PDF أو المحاضرة">
- <label>محتوى الملزمة أو ملاحظاتك (حتى يستخدمها المساعد)</label>
- <textarea id="mcontent" placeholder="الصق نص المحاضرة هنا حتى يستطيع المساعد البحث فيه وإنشاء أسئلة منه"></textarea>
- <button class="primary" onclick="addMaterial()">حفظ المادة</button>
- <h3>المواد المضافة</h3>
- <div id="materialList"></div>
+ <input id="founderEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني">
+ <input id="founderPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+ <button class="primary" type="button" onclick="founderLogin()">دخول المؤسس</button>
+ <p id="founderStatus" class="small status">لم يتم تسجيل الدخول.</p>
+
+ <div id="founderTools" class="hidden">
+  <label for="mphase">المرحلة</label>
+  <select id="mphase"><option value="الأولى">الأولى</option><option value="الثانية">الثانية</option></select>
+  <label for="mtype">نوع المادة</label>
+  <select id="mtype" onchange="toggleGroup()"><option value="نظري">نظري</option><option value="عملي">عملي</option></select>
+  <div id="groupWrap" class="hidden">
+   <label for="mgroup">الشعبة العملية</label>
+   <select id="mgroup"><option value="الأولى">الأولى</option><option value="الثانية">الثانية</option><option value="الثالثة">الثالثة</option><option value="الرابعة">الرابعة</option></select>
+  </div>
+  <label for="msubject">اسم المادة</label>
+  <input id="msubject" placeholder="اكتب اسم المادة">
+  <label for="mtitle">عنوان الملزمة أو المحاضرة</label>
+  <input id="mtitle" placeholder="عنوان الملف">
+  <label for="pdfFile">اختيار ملف الملزمة PDF (اختياري إذا أضفت رابطاً أو نصاً)</label>
+  <input id="pdfFile" type="file" accept="application/pdf">
+  <label for="mlink">رابط الملف (اختياري)</label>
+  <input id="mlink" type="url" placeholder="رابط PDF أو المحاضرة">
+  <label for="mcontent">محتوى الملزمة أو ملاحظاتك (يستخدمها مساعد الطالب)</label>
+  <textarea id="mcontent" placeholder="الصق نص المحاضرة هنا حتى يستطيع المساعد البحث فيه وإنشاء أسئلة تدريبية"></textarea>
+  <button class="primary" type="button" onclick="saveMaterial()">حفظ ونشر المادة</button>
+  <button type="button" onclick="founderLogout()">تسجيل خروج المؤسس</button>
+ </div>
+ <h3>المواد المنشورة</h3>
+ <div id="materialList" class="status">جارٍ تحميل المواد...</div>
 </section>
 
 <section id="schedule">
  <h2>الجدول الدراسي والتنبيهات</h2>
- <label>اسم المحاضرة</label>
+ <label for="lesson">اسم المحاضرة</label>
  <input id="lesson" placeholder="اسم المادة">
- <label>اليوم</label>
+ <label for="day">اليوم</label>
  <select id="day">
- <option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option>
- <option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option>
+  <option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option>
+  <option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option>
  </select>
- <label>وقت المحاضرة</label>
+ <label for="time">وقت المحاضرة</label>
  <input id="time" type="time">
- <button class="primary" onclick="addLesson()">إضافة للجدول</button>
- <button onclick="enableNotifications()">تفعيل إشعارات المحاضرات</button>
+ <button class="primary" type="button" onclick="addLesson()">إضافة للجدول</button>
+ <button type="button" onclick="enableNotifications()">تفعيل إشعارات المحاضرات</button>
  <div id="lessonList"></div>
- <p class="small">التنبيه يعمل عندما يكون التطبيق مفتوحاً؛ التنبيهات بالخلفية تحتاج إعداد تطبيق وإشعارات إضافية.</p>
+ <p class="small">التنبيه يعمل عندما تكون الصفحة مفتوحة. تنبيهات الخلفية بعد إغلاق التطبيق تحتاج إعداد تطبيق وإشعارات إضافية.</p>
 </section>
 
 <section id="assistant">
- <h2>مساعد الطالب الذكي</h2>
- <p>ابحث داخل نصوص المحاضرات التي أضفتها، أو أنشئ أسئلة تدريبية منها.</p>
- <textarea id="question" placeholder="اكتب سؤالك عن المحاضرات"></textarea>
- <button class="primary" onclick="askAssistant()">ابحث في الملازم</button>
- <button onclick="makeQuestions()">إنشاء أسئلة تدريبية</button>
- <div id="answer" class="item">ستظهر النتيجة هنا.</div>
- <p class="small">هذه نسخة أولية تبحث في النصوص التي تضيفها. الإجابة بالذكاء الاصطناعي المتقدم تحتاج خدمة خارجية وقد تكون مدفوعة، لذلك لم أضع خدمة مدفوعة.</p>
+ <h2>مساعد الطالب</h2>
+ <p>ابحث داخل نصوص المحاضرات التي أُضيفت، أو أنشئ أسئلة تدريبية منها.</p>
+ <textarea id="question" placeholder="اكتب كلمة أو سؤالاً عن المحاضرات"></textarea>
+ <button class="primary" type="button" onclick="askAssistant()">ابحث في الملازم</button>
+ <button type="button" onclick="makeQuestions()">إنشاء أسئلة تدريبية</button>
+ <div id="answer" class="item status">ستظهر النتيجة هنا.</div>
+ <p class="small">هذه نسخة مجانية أولية: تبحث في النصوص التي تُضاف وتولّد أسئلة تدريبية منها. لا تدّعي أنها مساعد ذكاء اصطناعي متصل بنموذج خارجي.</p>
 </section>
 
 <section id="account">
  <h2>حساب الطالب</h2>
- <label>اسم الطالب</label>
+ <label for="studentName">اسم الطالب</label>
  <input id="studentName" placeholder="اسمك">
- <label>المرحلة</label>
- <select id="studentPhase"><option>الأولى</option><option>الثانية</option></select>
- <label>الشعبة العملية</label>
- <select id="studentGroup">
- <option>الأولى</option><option>الثانية</option><option>الثالثة</option><option>الرابعة</option>
- </select>
- <button class="primary" onclick="saveAccount()">حفظ البيانات على هذا الجهاز</button>
- <div id="accountInfo"></div>
- <p class="small">الحفظ محلي على الجهاز، وليس تسجيل دخول بالبريد الإلكتروني بعد.</p>
+ <label for="studentPhase">المرحلة</label>
+ <select id="studentPhase"><option value="الأولى">الأولى</option><option value="الثانية">الثانية</option></select>
+ <label for="studentGroup">الشعبة العملية</label>
+ <select id="studentGroup"><option value="الأولى">الأولى</option><option value="الثانية">الثانية</option><option value="الثالثة">الثالثة</option><option value="الرابعة">الرابعة</option></select>
+ <button class="primary" type="button" onclick="saveAccount()">حفظ البيانات على هذا الجهاز</button>
+ <div id="accountInfo" class="item"></div>
+ <p class="small">بيانات هذا القسم تُحفظ محلياً على الجهاز. تسجيل حساب طالب بالبريد الإلكتروني غير مفعّل في هذه النسخة.</p>
 </section>
 </main>
 <footer>Cyber Student - تقنيات هندسة الأمن السيبراني</footer>
 
 <script>
-const theory=['نظم معلومات','أساسيات برمجة','أسس الهندسة الكهربائية','رياضيات','حقوق الانسان','عربي'];
-const practical=['نظم معلومات','أساسيات برمجة','رسم هندسي','أسس الهندسة الكهربائية'];
-let materials=JSON.parse(localStorage.getItem('cs_materials')||'[]');
-let lessons=JSON.parse(localStorage.getItem('cs_lessons')||'[]');
+"use strict";
 
-function show(id){
- document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- render();
+/* إعداد الاتصال بقاعدة البيانات */
+const cyberDb = window.supabase.createClient(
+ "https://xvqvvevppsvukctupyzf.supabase.co",
+ "sb_publishable_Tzj0gYmb4XRjuM2xbYKWpw_CEcDTYiw"
+);
+const founderId = "79f1b3ac-ea35-426c-9fb5-f0f439a57850";
+
+const theory = ["نظم معلومات","أساسيات برمجة","أسس الهندسة الكهربائية","رياضيات","حقوق الانسان","عربي"];
+const practical = ["نظم معلومات","أساسيات برمجة","رسم هندسي","أسس الهندسة الكهربائية"];
+
+let materials = [];
+let lessons = readLocal("cs_lessons", []);
+let founderSignedIn = false;
+
+function readLocal(key, fallback) {
+ try {
+  const value = JSON.parse(localStorage.getItem(key) || "null");
+  return value === null ? fallback : value;
+ } catch (e) {
+  return fallback;
+ }
 }
-function renderSubjects(){
- document.getElementById('theory').innerHTML=theory.map(x=>'<div class="item">'+x+'</div>').join('');
- document.getElementById('practical').innerHTML=practical.map(x=>'<div class="item">'+x+'</div>').join('');
+function esc(value) {
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
-
-async function addMaterial(){
-  try{
-    const {data:userData,error:authError}=await cyberDb.auth.getUser();
-
-    if(authError || !userData.user || userData.user.id!==founderId){
-      alert("سجّل دخول المؤسس أولاً.");
-      return;
-    }
-
-    let title=document.getElementById('mtitle').value.trim();
-    let subject=document.getElementById('msubject').value.trim();
-    let content=document.getElementById('mcontent').value.trim();
-    let type=document.getElementById('mtype').value;
-    let group=type==='عملي'?document.getElementById('mgroup').value:'';
-
-    if(!title || !subject){
-      alert('اكتب اسم المادة وعنوان الملزمة');
-      return;
-    }
-
-    const type=document.getElementById("mtype").value;
-
-const {error:insertError}=await cyberDb.from("materials").insert({
-  title,
-  subject,
-  content:document.getElementById("mcontent").value.trim(),
-  file_url:urlData.publicUrl,
-  phase:document.getElementById("mphase").value,
-  material_type:type,
-  student_group:type==="عملي"
-    ? document.getElementById("mgroup").value || null
-    : null
-});
-
-    if(error) throw error;
-
-    ['mtitle','msubject','mlink','mcontent'].forEach(id=>{
-      document.getElementById(id).value='';
-    });
-
-    await loadSharedMaterials();
-    alert('تم حفظ المادة وظهورها للطلاب بنجاح.');
-  }catch(error){
-    console.error(error);
-    alert('تعذر حفظ المادة. تحقق من الاتصال والصلاحيات.');
+function safeUrl(value) {
+ try {
+  const url = new URL(value);
+  return ["http:","https:"].includes(url.protocol) ? url.href : "";
+ } catch (e) {
+  return "";
+ }
+}
+function show(id) {
+ document.querySelectorAll("main section").forEach(section => section.classList.remove("active"));
+ const target = document.getElementById(id);
+ if (target) target.classList.add("active");
+ if (id === "materials") loadSharedMaterials();
+}
+function renderSubjects() {
+ document.getElementById("theory").innerHTML = theory.map(x => `<div class="item">${esc(x)} - مشترك</div>`).join("");
+ document.getElementById("practical").innerHTML = practical.map(x => `<div class="item">${esc(x)} - الشعب العملية الأربع</div>`).join("");
+}
+function toggleGroup() {
+ document.getElementById("groupWrap").classList.toggle("hidden", document.getElementById("mtype").value !== "عملي");
+}
+async function founderLogin() {
+ try {
+  const email = document.getElementById("founderEmail").value.trim();
+  const password = document.getElementById("founderPassword").value;
+  if (!email || !password) { alert("اكتب البريد الإلكتروني وكلمة المرور."); return; }
+  const { data, error } = await cyberDb.auth.signInWithPassword({email, password});
+  if (error) throw error;
+  if (!data.user || data.user.id !== founderId) {
+   await cyberDb.auth.signOut();
+   throw new Error("هذا الحساب ليس حساب المؤسس.");
   }
+  founderSignedIn = true;
+  document.getElementById("founderTools").classList.remove("hidden");
+  document.getElementById("founderStatus").textContent = "تم تسجيل دخول المؤسس بنجاح.";
+  await loadSharedMaterials();
+ } catch (error) {
+  console.error(error);
+  document.getElementById("founderStatus").textContent = error.message || "تعذر تسجيل الدخول. تحقق من البيانات والاتصال.";
+  alert(document.getElementById("founderStatus").textContent);
+ }
 }
-    const {data:userData,error:authError}=await cyberDb.auth.getUser();
+async function founderLogout() {
+ await cyberDb.auth.signOut();
+ founderSignedIn = false;
+ document.getElementById("founderTools").classList.add("hidden");
+ document.getElementById("founderStatus").textContent = "تم تسجيل الخروج.";
+}
+async function ensureFounder() {
+ const {data, error} = await cyberDb.auth.getUser();
+ if (error || !data.user || data.user.id !== founderId) {
+  founderSignedIn = false;
+  document.getElementById("founderTools").classList.add("hidden");
+  alert("سجّل دخول المؤسس أولاً.");
+  return false;
+ }
+ founderSignedIn = true;
+ return true;
+}
+function readMaterialFields() {
+ const type = document.getElementById("mtype").value;
+ return {
+  title: document.getElementById("mtitle").value.trim(),
+  subject: document.getElementById("msubject").value.trim(),
+  content: document.getElementById("mcontent").value.trim(),
+  phase: document.getElementById("mphase").value,
+  material_type: type,
+  student_group: type === "عملي" ? document.getElementById("mgroup").value : null
+ };
+}
+async function saveMaterial() {
+ if (!(await ensureFounder())) return;
+ const fields = readMaterialFields();
+ const link = document.getElementById("mlink").value.trim();
+ const file = document.getElementById("pdfFile").files[0];
+ if (!fields.title || !fields.subject) { alert("اكتب اسم المادة وعنوان الملزمة."); return; }
+ if (!file && !link && !fields.content) { alert("أضف ملف PDF أو رابطاً أو نص المحاضرة."); return; }
+ if (link && !safeUrl(link)) { alert("الرابط غير صحيح. استخدم رابطاً يبدأ بـ https://"); return; }
+ let uploadedPath = null;
+ try {
+  let fileUrl = link || null;
+  if (file) {
+   if (file.type !== "application/pdf") throw new Error("اختار ملف PDF فقط.");
+   const safeName = file.name.replace(/[^\w.-]/g, "_");
+   uploadedPath = `${Date.now()}-${safeName}`;
+   const {error: uploadError} = await cyberDb.storage.from("student-materials")
+    .upload(uploadedPath, file, {contentType:"application/pdf", upsert:false});
+   if (uploadError) throw uploadError;
+   const {data: urlData} = cyberDb.storage.from("student-materials").getPublicUrl(uploadedPath);
+   fileUrl = urlData.publicUrl;
+  }
+  const {error: insertError} = await cyberDb.from("materials").insert({
+   ...fields, file_url:fileUrl
+  });
+  if (insertError) throw insertError;
+  ["mtitle","msubject","mlink","mcontent","pdfFile"].forEach(id => {
+   document.getElementById(id).value = "";
+  });
+  alert("تم حفظ ونشر المادة.");
+  await loadSharedMaterials();
+ } catch (error) {
+  console.error(error);
+  if (uploadedPath) await cyberDb.storage.from("student-materials").remove([uploadedPath]);
+  alert("تعذر حفظ المادة: " + (error.message || "تحقق من إعدادات قاعدة البيانات والتخزين."));
+ }
+}
+async function publishMaterial() {
+ return saveMaterial();
+}
+async function loadSharedMaterials() {
+ const list = document.getElementById("materialList");
+ if (!list) return;
+ list.textContent = "جارٍ تحميل المواد...";
+ try {
+  const {data, error} = await cyberDb.from("materials").select("*").order("created_at", {ascending:false});
+  if (error) throw error;
+  materials = (data || []).map(m => ({
+   id:m.id, phase:m.phase || "الأولى", type:m.material_type || "نظري",
+   group:m.student_group || "", subject:m.subject || "", title:m.title || "",
+   link:m.file_url || "", content:m.content || ""
+  }));
+  renderMaterials();
+ } catch (error) {
+  console.error(error);
+  list.textContent = "تعذر تحميل المواد المشتركة. تحقق من اتصال قاعدة البيانات وصلاحيات القراءة.";
+ }
+}
+function renderMaterials() {
+ const list = document.getElementById("materialList");
+ if (!list) return;
+ if (!materials.length) { list.textContent = "لا توجد مواد منشورة بعد."; return; }
+ list.innerHTML = materials.map(m => {
+  const link = safeUrl(m.link);
+  const groupText = m.type === "عملي" ? " - الشعبة " + esc(m.group || "غير محددة") : " - مشترك";
+  return `<div class="item">
+   <b>${esc(m.title)}</b><br>
+   ${esc(m.phase)} - ${esc(m.type)} - ${esc(m.subject)}${groupText}
+   ${link ? `<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">فتح الملف</a></p>` : ""}
+   ${m.content ? `<p class="small">يتوفر نص للمساعد الدراسي.</p>` : ""}
+   ${founderSignedIn ? `<button class="danger" type="button" onclick="deleteMaterial('${esc(m.id)}')">حذف</button>` : ""}
+  </div>`;
+ }).join("");
+}
+async function deleteMaterial(id) {
+ if (!(await ensureFounder())) return;
+ if (!confirm("متأكد من حذف هذه المادة؟")) return;
+ try {
+  const {error} = await cyberDb.from("materials").delete().eq("id", id);
+  if (error) throw error;
+  await loadSharedMaterials();
+ } catch (error) {
+  console.error(error);
+  alert("تعذر حذف المادة. تحقق من صلاحيات قاعدة البيانات.");
+ }
+}
+function addLesson() {
+ const name = document.getElementById("lesson").value.trim();
+ const time = document.getElementById("time").value;
+ if (!name || !time) { alert("اكتب اسم المحاضرة والوقت."); return; }
+ lessons.push({name, day:document.getElementById("day").value, time});
+ localStorage.setItem("cs_lessons", JSON.stringify(lessons));
+ document.getElementById("lesson").value = "";
+ renderLessons();
+ alert("تمت إضافة المحاضرة إلى جدول هذا الجهاز.");
+}
+function renderLessons() {
+ document.getElementById("lessonList").innerHTML = lessons.map((l,i) =>
+  `<div class="item">${esc(l.day)} - ${esc(l.time)}<br>${esc(l.name)}
+  <button class="danger" type="button" onclick="deleteLesson(${i})">حذف</button></div>`
+ ).join("") || "الجدول فارغ.";
+}
+function deleteLesson(index) {
+ lessons.splice(index, 1);
+ localStorage.setItem("cs_lessons", JSON.stringify(lessons));
+ renderLessons();
+}
+async function enableNotifications() {
+ if (!("Notification" in window)) { alert("الإشعارات غير مدعومة في هذا المتصفح."); return; }
+ const permission = await Notification.requestPermission();
+ alert(permission === "granted" ? "تم السماح بالإشعارات. يجب إبقاء الصفحة مفتوحة حتى تعمل التنبيهات." : "لم يتم السماح بالإشعارات.");
+}
+function checkLessons() {
+ if (!("Notification" in window) || Notification.permission !== "granted") return;
+ const now = new Date();
+ const days = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+ const today = days[now.getDay()];
+ const time = String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
+ lessons.forEach(l => {
+  const key = "notified_" + now.toDateString() + "_" + l.name + "_" + l.time;
+  if (l.day === today && l.time === time && !sessionStorage.getItem(key)) {
+   new Notification("موعد المحاضرة", {body:"حان وقت محاضرة " + l.name});
+   sessionStorage.setItem(key, "1");
+  }
+ });
+}
+function askAssistant() {
+ const q = document.getElementById("question").value.trim().toLowerCase();
+ const answer = document.getElementById("answer");
+ if (!q) { answer.textContent = "اكتب كلمة أو سؤالاً أولاً."; return; }
+ const found = materials.filter(m => (m.content + " " + m.title + " " + m.subject).toLowerCase().includes(q));
+ answer.textContent = found.length
+  ? found.map(m => `${m.title} - ${m.subject}\n${m.content || "لا يوجد نص محفوظ لهذه الملزمة."}`).join("\n\n")
+  : "لم أجد نصاً مطابقاً. أضف نص المحاضرة أو جرّب كلمات أخرى.";
+}
+function makeQuestions() {
+ const text = materials.map(m => m.content).filter(Boolean).join("\n");
+ const sentences = text.split(/[.!؟\n]/).map(s => s.trim()).filter(s => s.length > 25);
+ document.getElementById("answer").textContent = sentences.length
+  ? sentences.slice(0,8).map((s,i) => `${i+1}. اشرح أو وضّح: ${s}`).join("\n\n")
+  : "أضف نصوص المحاضرات أولاً حتى أستخرج منها أسئلة تدريبية.";
+}
+function saveAccount() {
+ const data = {
+  name:document.getElementById("studentName").value.trim(),
+  phase:document.getElementById("studentPhase").value,
+  group:document.getElementById("studentGroup").value
+ };
+ if (!data.name) { alert("اكتب اسم الطالب."); return; }
+ localStorage.setItem("cs_account", JSON.stringify(data));
+ renderAccount();
+ alert("تم حفظ بياناتك على هذا الجهاز.");
+}
+function renderAccount() {
+ const account = readLocal("cs_account", null);
+ document.getElementById("accountInfo").textContent = account
+  ? `الطالب: ${account.name} | المرحلة: ${account.phase} | الشعبة العملية: ${account.group}`
+  : "لم تُحفظ بيانات الطالب بعد.";
+ if (account) {
+  document.getElementById("studentName").value = account.name;
+  document.getElementById("studentPhase").value = account.phase;
+  document.getElementById("studentGroup").value = account.group;
+ }
+}
+function renderAll() {
+ renderSubjects();
+ renderLessons();
+ renderAccount();
+}
+renderAll();
+loadSharedMaterials();
+setInterval(checkLessons, 15000);
 
-    if(authError || !userData.user || userData.user.id!==founderId){
-      alert("سجّل دخول المؤسس أولاً.");
-      return;
-    }
+(async function restoreFounderSession() {
+ try {
+  const {data} = await cyberDb.auth.getUser();
+  if (data.user && data.user.id === founderId) {
+   founderSignedIn = true;
+   document.getElementById("founderTools").classList.remove("hidden");
+   document.getElementById("founderStatus").textContent = "جلسة المؤسس فعّالة.";
+  }
+ } catch (e) { console.warn("No active founder session."); }
+})();
+</script>
+</body>
+ </html>
 
-    let title=document.getElementById('mtitle').value.trim();
-    let subject=document.getElementById('msubject').value.trim();
-    let content=document.getElementById('mcontent').value.trim();
-   let group=document.getElementById('mgroup').value;
-
-    if(!title || !subject){
-      alert('اكتب اسم المادة وعنوان الملزمة');
-      return;
-    }
-
-    const {error}=await cyberDb.from('materials').insert({
-      title,
-subject,
-content:document.getElementById("mcontent").value.trim(),
-file_url:urlData.publicUrl,
 
    
 phase:document.getElementById('mphase').value,
