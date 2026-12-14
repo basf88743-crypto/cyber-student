@@ -402,13 +402,14 @@ async function loadSharedMaterials(){
 
     const local=JSON.parse(localStorage.getItem("cs_materials")||"[]");
     const shared=(data||[]).map(m=>({
-      phase:"الأولى",
-      type:"نظري",
-      subject:m.subject||"",
-      title:m.title||"",
-      link:m.file_url||"",
-      content:m.content||""
-    }));
+  phase:m.phase||"الأولى",
+  type:m.material_type||"نظري",
+  group:m.student_group||"",
+  subject:m.subject||"",
+  title:m.title||"",
+  link:m.file_url||"",
+  content:m.content||""
+}));
 
     materials=[...shared,...local];
     renderMaterials();
