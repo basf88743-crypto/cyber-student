@@ -201,15 +201,19 @@ async function addMaterial(){
       return;
     }
 
-    const {error}=await cyberDb.from('materials').insert({
-      title:title,
-      subject:subject,
-      content:content,
-      file_url:document.getElementById('mlink').value.trim() || null,
-      phase:document.getElementById('mphase').value,
-      material_type:type,
-      student_group:group || null
-    });
+    const type=document.getElementById("mtype").value;
+
+const {error:insertError}=await cyberDb.from("materials").insert({
+  title,
+  subject,
+  content:document.getElementById("mcontent").value.trim(),
+  file_url:urlData.publicUrl,
+  phase:document.getElementById("mphase").value,
+  material_type:type,
+  student_group:type==="عملي"
+    ? document.getElementById("mgroup").value || null
+    : null
+});
 
     if(error) throw error;
 
