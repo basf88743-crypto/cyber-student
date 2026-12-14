@@ -172,6 +172,7 @@ function renderSubjects(){
  document.getElementById('theory').innerHTML=theory.map(x=>'<div class="item">'+x+'</div>').join('');
  document.getElementById('practical').innerHTML=practical.map(x=>'<div class="item">'+x+'</div>').join('');
 }
+
 async function addMaterial(){
   try{
     const {data:userData,error:authError}=await cyberDb.auth.getUser();
@@ -181,8 +182,36 @@ async function addMaterial(){
       return;
     }
 
-    
-function renderMaterials(){
+    let title=document.getElementById('mtitle').value.trim();
+    let subject=document.getElementById('msubject').value.trim();
+    let content=document.getElementById('mcontent').value.trim();
+
+    if(!title || !subject){
+      alert('اكتب اسم المادة وعنوان الملزمة');
+      return;
+    }
+
+    const {error}=await cyberDb.from('materials').insert({
+      title:title,
+      subject:subject,
+      content:content,
+      file_url:null
+    });
+
+    if(error) throw error;
+
+    ['mtitle','msubject','mlink','mcontent'].forEach(id=>{
+      document.getElementById(id).value='';
+    });
+
+    await loadSharedMaterials();
+    alert('تم حفظ المادة وظهورها للطلاب بنجاح.');
+  }catch(error){
+    console.error(error);
+    alert('تعذر حفظ المادة. تحقق من الاتصال والصلاحيات.');
+  }
+}
+ 
  document.getElementById('materialList').innerHTML=materials.map((m,i)=>
  `<div class="item"><b>${esc(m.title)}</b><br>${esc(m.phase)} - ${esc(m.type)} - ${esc(m.subject)}
  ${m.link?`<p><a href="${safeUrl(m.link)}" target="_blank" rel="noopener">فتح الملف</a></p>`:''}
