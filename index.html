@@ -201,10 +201,13 @@ async function addMaterial(){
     }
 
     const {error}=await cyberDb.from('materials').insert({
-      title:title,
-      subject:subject,
-      content:content,
-      file_url:null
+      title,
+subject,
+content:document.getElementById("mcontent").value.trim(),
+file_url:urlData.publicUrl,
+phase:document.getElementById("mphase").value,
+material_type:document.getElementById("mtype").value,
+student_group:document.getElementById("mgroup").value
    
 phase:document.getElementById('mphase').value,
 material_type:document.getElementById('mtype').value,
