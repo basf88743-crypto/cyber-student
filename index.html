@@ -226,13 +226,12 @@ student_group:group
   }
 }
  function renderMaterials(){
-
  document.getElementById('materialList').innerHTML=materials.map((m,i)=>
- <div class="item"><b>${esc(m.title)}</b><br>${esc(m.phase)} - ${esc(m.type)} - ${esc(m.subject)}${m.type==='عملي'?' - الشعبة '+esc(m.group||'غير محددة'):' - مشترك'}
+ `<div class="item"><b>${esc(m.title)}</b><br>${esc(m.phase)} - ${esc(m.type)} - ${esc(m.subject)}${m.type==='عملي'?' - الشعبة '+esc(m.group||'غير محددة'):' - مشترك'}
  ${m.link?`<p><a href="${safeUrl(m.link)}" target="_blank" rel="noopener">فتح الملف</a></p>`:''}
  <button class="danger" onclick="deleteMaterial(${i})">حذف</button></div>`
  ).join('')||'لا توجد مواد مضافة بعد.';
-}
+ }
 function deleteMaterial(i){
  materials.splice(i,1);localStorage.setItem('cs_materials',JSON.stringify(materials));render();
 }
