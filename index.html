@@ -145,6 +145,16 @@ footer{text-align:center;color:#9bb4cc;padding:20px;font-size:12px}
 
 <section id="account">
  <h2>حساب الطالب</h2>
+ <h3>التسجيل والدخول بالبريد الإلكتروني</h3>
+ <label for="studentEmail">البريد الإلكتروني</label>
+ <input id="studentEmail" type="email" autocomplete="email" placeholder="name@example.com">
+ <label for="studentPassword">كلمة المرور</label>
+ <input id="studentPassword" type="password" autocomplete="new-password" minlength="6" placeholder="ستة أحرف على الأقل">
+ <button class="primary" type="button" onclick="studentSignUp()">إنشاء حساب جديد</button>
+ <button type="button" onclick="studentSignIn()">تسجيل الدخول</button>
+ <button type="button" onclick="studentSignOut()">تسجيل الخروج</button>
+ <p id="studentAuthStatus" class="small status">لم يتم تسجيل الدخول.</p>
+ <hr>
  <label for="studentName">اسم الطالب</label>
  <input id="studentName" placeholder="اسمك">
  <label for="studentPhase">المرحلة</label>
@@ -210,6 +220,215 @@ function toggleGroup() {
  document.getElementById("groupWrap").classList.toggle("hidden", document.getElementById("mtype").value !== "عملي");
 }
 async function founderLogin() {
+ try {
+  const email = document.getElementById("founderEmail").value.trim();
+  const password = document.getElementById("founderPassword").value;
+  if (!email || !password) { alert("اكتب البريد الإلكتروني وكلمة المرور."); return; }
+  const { data, error } = await cyberDb.auth.signInWithPassword({email, password});
+  if (error) throw error;
+  if (!data.user || data.user.id !== founderId) {
+   await cyberDb.auth.signOut();
+   throw new Error("هذا الحساب ليس حساب المؤسس.");
+  }
+  founderSignedIn = true;
+  document.getElementById("founderTools").classList.remove("hidden");
+  document.getElementById("founderStatus").textContent = "تم تسجيل دخول المؤسس بنجاح.";
+  await loadSharedMaterials();
+ } catch (error) {
+  console.error(error);
+  document.getElementById("founderStatus").textContent = error.message || "تعذر تسجيل الدخول. تحقق من البيانات والاتصال.";
+  alert(document.getElementById("founderStatus").textContent);
+ }
+}
+async function founderLogout() {
+ await cyberDb.auth.signOut();
+ founderSignedIn = false;
+ document.getElementById("founderTools").classList.add("hidden");
+ document.getElementById("founderStatus").textContent = "تم تسجيل الخروج.";
+}
+async function ensureFounder() {
+ const {data, error} = await cyberDb.auth.getUser();
+ if (error || !data.user || data.user.id !== founderId) {
+  founderSignedIn = false;
+  document.getElementById("founderTools").classList.add("hidden");
+  alert("سجّل دخول المؤسس أولاً.");
+  return false;
+ }
+ founderSignedIn = true;
+ return true;
+}
+function readMaterialFields() {
+ const type = document.getElementById("mtype").value;
+ return {
+  title: document.getElementById("mtitle").value.trim(),
+  subject: document.getElementById("msubject").value.trim(),
+  content: document.getElementById("mcontent").value.trim(),
+  phase: document.getElementById("mphase").value,
+  material_type: type,
+  student_group: type === "عملي" ? document.getElementById("mgroup").value : null
+ };
+}
+async function saveMaterial() {
+ if (!(await ensureFounder())) return;
+ const fields = readMaterialFields();
+ const link = document.getElementById("mlink").value.trim();
+ const file = document.getElementById("pdfFile").files[0];
+ if (!fields.title || !fields.subject) { alert("اكتب اسم المادة وعنوان الملزمة."); return; }
+ if (!file && !link && !fields.content) { alert("أضف ملف PDF أو رابطاً أو نص المحاضرة."); return; }
+ if (link && !safeUrl(link)) { alert("الرابط غير صحيح. استخدم رابطاً يبدأ بـ https://"); return; }
+ let uploadedPath = null;
+ try {
+  let fileUrl = link || null;
+  if (file) {
+   if (file.type !== "application/pdf") throw new Error("اختار ملف PDF فقط.");
+   const safeName = file.name.replace(/[^\w.-]/g, "_");
+   uploadedPath = `${Date.now()}-${safeName}`;
+   const {error: uploadError} = await cyberDb.storage.from("student-materials")
+    .upload(uploadedPath, file, {contentType:"application/pdf", upsert:false});
+   if (uploadError) throw uploadError;
+   const {data: urlData} = cyberDb.storage.from("student-materials").getPublicUrl(uploadedPath);
+   fileUrl = urlData.publicUrl;
+  }
+  const {error: insertError} = await cyberDb.from("materials").insert({
+   ...fields, file_url:fileUrl
+  });
+  if (insertError) throw insertError;
+  ["mtitle","msubject","mlink","mcontent","pdfFile"].forEach(id => {
+   document.getElementById(id).value = "";
+  });
+  alert("تم حفظ ونشر المادة.");
+  await loadSharedMaterials();
+ } catch (error) {
+  console.error(error);
+  if (uploadedPath) await cyberDb.storage.from("student-materials").remove([uploadedPath]);
+  alert("تعذر حفظ المادة: " + (error.message || "تحقق من إعدادات قاعدة البيانات والتخزين."));
+ }
+}
+async function publishMaterial() {
+ return saveMaterial();
+}
+async function loadSharedMaterials() {
+ const list = document.getElementById("materialList");
+ if (!list) return;
+ list.textContent = "جارٍ تحميل المواد...";
+ try {
+  const {data, error} = await cyberDb.from("materials").select("*").order("created_at", {ascending:false});
+  if (error) throw error;
+  materials = (data || []).map(m => ({
+   id:m.id, phase:m.phase || "الأولى", type:m.material_type || "نظري",
+   group:m.student_group || "", subject:m.subject || "", title:m.title || "",
+   link:m.file_url || "", content:m.content || ""
+  }));
+  renderMaterials();
+ } catch (error) {
+  console.error(error);
+  list.textContent = "تعذر تحميل المواد المشتركة. تحقق من اتصال قاعدة البيانات وصلاحيات القراءة.";
+ }
+}
+function renderMaterials() {
+ const list = document.getElementById("materialList");
+ if (!list) return;
+ if (!materials.length) { list.textContent = "لا توجد مواد منشورة بعد."; return; }
+ list.innerHTML = materials.map(m => {
+  const link = safeUrl(m.link);
+  const groupText = m.type === "عملي" ? " - الشعبة " + esc(m.group || "غير محددة") : " - مشترك";
+  return `<div class="item">
+   <b>${esc(m.title)}</b><br>
+   ${esc(m.phase)} - ${esc(m.type)} - ${esc(m.subject)}${groupText}
+   ${link ? `<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">فتح الملف</a></p>` : ""}
+   ${m.content ? `<p class="small">يتوفر نص للمساعد الدراسي.</p>` : ""}
+   ${founderSignedIn ? `<button class="danger" type="button" onclick="deleteMaterial('${esc(m.id)}')">حذف</button>` : ""}
+  </div>`;
+ }).join("");
+}
+async function deleteMaterial(id) {
+ if (!(await ensureFounder())) return;
+ if (!confirm("متأكد من حذف هذه المادة؟")) return;
+ try {
+  const {error} = await cyberDb.from("materials").delete().eq("id", id);
+  if (error) throw error;
+  await loadSharedMaterials();
+ } catch (error) {
+  console.error(error);
+  alert("تعذر حذف المادة. تحقق من صلاحيات قاعدة البيانات.");
+ }
+}
+function addLesson() {
+ const name = document.getElementById("lesson").value.trim();
+ const time = document.getElementById("time").value;
+ if (!name || !time) { alert("اكتب اسم المحاضرة والوقت."); return; }
+ lessons.push({name, day:document.getElementById("day").value, time});
+ localStorage.setItem("cs_lessons", JSON.stringify(lessons));
+ document.getElementById("lesson").value = "";
+ renderLessons();
+ alert("تمت إضافة المحاضرة إلى جدول هذا الجهاز.");
+}
+function renderLessons() {
+ document.getElementById("lessonList").innerHTML = lessons.map((l,i) =>
+  `<div class="item">${esc(l.day)} - ${esc(l.time)}<br>${esc(l.name)}
+  <button class="danger" type="button" onclick="deleteLesson(${i})">حذف</button></div>`
+ ).join("") || "الجدول فارغ.";
+}
+function deleteLesson(index) {
+ lessons.splice(index, 1);
+ localStorage.setItem("cs_lessons", JSON.stringify(lessons));
+ renderLessons();
+}
+async function enableNotifications() {
+ if (!("Notification" in window)) { alert("الإشعارات غير مدعومة في هذا المتصفح."); return; }
+ const permission = await Notification.requestPermission();
+ alert(permission === "granted" ? "تم السماح بالإشعارات. يجب إبقاء الصفحة مفتوحة حتى تعمل التنبيهات." : "لم يتم السماح بالإشعارات.");
+}
+function checkLessons() {
+ if (!("Notification" in window) || Notification.permission !== "granted") return;
+ const now = new Date();
+ const days = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+ const today = days[now.getDay()];
+ const time = String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
+ lessons.forEach(l => {
+  const key = "notified_" + now.toDateString() + "_" + l.name + "_" + l.time;
+  if (l.day === today && l.time === time && !sessionStorage.getItem(key)) {
+   new Notification("موعد المحاضرة", {body:"حان وقت محاضرة " + l.name});
+   sessionStorage.setItem(key, "1");
+  }
+ });
+}
+function askAssistant() {
+ const q = document.getElementById("question").value.trim().toLowerCase();
+ const answer = document.getElementById("answer");
+ if (!q) { answer.textContent = "اكتب كلمة أو سؤالاً أولاً."; return; }
+ const found = materials.filter(m => (m.content + " " + m.title + " " + m.subject).toLowerCase().includes(q));
+ answer.textContent = found.length
+  ? found.map(m => `${m.title} - ${m.subject}\n${m.content || "لا يوجد نص محفوظ لهذه الملزمة."}`).join("\n\n")
+  : "لم أجد نصاً مطابقاً. أضف نص المحاضرة أو جرّب كلمات أخرى.";
+}
+function makeQuestions() {
+ const text = materials.map(m => m.content).filter(Boolean).join("\n");
+ const sentences = text.split(/[.!؟\n]/).map(s => s.trim()).filter(s => s.length > 25);
+ document.getElementById("answer").textContent = sentences.length
+  ? sentences.slice(0,8).map((s,i) => `${i+1}. اشرح أو وضّح: ${s}`).join("\n\n")
+  : "أضف نصوص المحاضرات أولاً حتى أستخرج منها أسئلة تدريبية.";
+}
+async function studentSignUp() {
+ const email = document.getElementById("studentEmail").value.trim();
+ const password = document.getElementById("studentPassword").value;
+ const status = document.getElementById("studentAuthStatus");
+ if (!email || !password) { alert("اكتب البريد الإلكتروني وكلمة المرور."); return; }
+ if (password.length < 6) { alert("كلمة المرور يجب أن تكون 6 أحرف على الأقل."); return; }
+ try {
+  const {data, error} = await cyberDb.auth.signUp({
+   email, password,
+   options: { emailRedirectTo: "https://basf88743-crypto.github.io/cyber-student/" }
+  });
+  if (error) throw error;
+  status.textContent = data.session
+   ? "تم إنشاء الحساب وتسجيل الدخول."
+   : "تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. افتح الرسالة واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.";
+  alert(status.textContent);
+ } catch (error) {
+  console.error(error);
+  status.textContent = error.message || "تعذر إنشاء الحساب.";
+  alert(statuon founderLogin() {
  try {
   const email = document.getElementById("founderEmail").value.trim();
   const password = document.getElementById("founderPassword").value;
