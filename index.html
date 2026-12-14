@@ -211,7 +211,8 @@ async function addMaterial(){
     alert('تعذر حفظ المادة. تحقق من الاتصال والصلاحيات.');
   }
 }
- 
+ function renderMaterials(){
+
  document.getElementById('materialList').innerHTML=materials.map((m,i)=>
  `<div class="item"><b>${esc(m.title)}</b><br>${esc(m.phase)} - ${esc(m.type)} - ${esc(m.subject)}
  ${m.link?`<p><a href="${safeUrl(m.link)}" target="_blank" rel="noopener">فتح الملف</a></p>`:''}
