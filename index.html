@@ -378,7 +378,7 @@ async function publishMaterial(){
       title,
       subject,
       content:document.getElementById("mcontent").value.trim(),
-      file_url:urlData.publicUrl
+      file_url:document.getElementById('mlink').value.trim() || null,
     });
 
     if(insertError){
