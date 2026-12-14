@@ -181,50 +181,7 @@ async function addMaterial(){
       return;
     }
 
-    let title=document.getElementById('mtitle').value.trim();
-    let subject=document.getElementById('msubject').value.trim();
-    let content=document.getElementById('mcontent').value.trim();
-
-    if(!title || !subject){
-      alert('اكتب اسم المادة وعنوان الملزمة');
-      return;
-    }
-
-    const {error}=await cyberDb.from('materials').insert({
-      title:title,
-      subject:subject,
-      content:content,
-      file_url:null
-    });
-
-    if(error) throw error;
-
-    ['mtitle','msubject','mlink','mcontent'].forEach(id=>{
-      document.getElementById(id).value='';
-    });
-
-    await loadSharedMaterials();
-    alert('تم حفظ المادة وظهورها للطلاب بنجاح.');
-  }catch(error){
-    console.error(error);
-    alert('تعذر حفظ المادة. تحقق من الاتصال والصلاحيات.');
-  }
-}
- let title=document.getElementById('mtitle').value.trim();
- let subject=document.getElementById('msubject').value.trim();
- if(!title||!subject){alert('اكتب اسم المادة وعنوان الملزمة');return}
- materials.push({
- phase:document.getElementById('mphase').value,
- type:document.getElementById('mtype').value,
- subject,title,
- link:document.getElementById('mlink').value.trim(),
- content:document.getElementById('mcontent').value.trim()
- });
- localStorage.setItem('cs_materials',JSON.stringify(materials));
- ['mtitle','msubject','mlink','mcontent'].forEach(id=>document.getElementById(id).value='');
- render();
- alert('تم حفظ المادة');
-}
+    
 function renderMaterials(){
  document.getElementById('materialList').innerHTML=materials.map((m,i)=>
  `<div class="item"><b>${esc(m.title)}</b><br>${esc(m.phase)} - ${esc(m.type)} - ${esc(m.subject)}
