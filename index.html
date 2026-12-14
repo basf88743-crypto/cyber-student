@@ -193,6 +193,47 @@ async function addMaterial(){
     let title=document.getElementById('mtitle').value.trim();
     let subject=document.getElementById('msubject').value.trim();
     let content=document.getElementById('mcontent').value.trim();
+    let type=document.getElementById('mtype').value;
+    let group=type==='عملي'?document.getElementById('mgroup').value:'';
+
+    if(!title || !subject){
+      alert('اكتب اسم المادة وعنوان الملزمة');
+      return;
+    }
+
+    const {error}=await cyberDb.from('materials').insert({
+      title:title,
+      subject:subject,
+      content:content,
+      file_url:document.getElementById('mlink').value.trim() || null,
+      phase:document.getElementById('mphase').value,
+      material_type:type,
+      student_group:group || null
+    });
+
+    if(error) throw error;
+
+    ['mtitle','msubject','mlink','mcontent'].forEach(id=>{
+      document.getElementById(id).value='';
+    });
+
+    await loadSharedMaterials();
+    alert('تم حفظ المادة وظهورها للطلاب بنجاح.');
+  }catch(error){
+    console.error(error);
+    alert('تعذر حفظ المادة. تحقق من الاتصال والصلاحيات.');
+  }
+}
+    const {data:userData,error:authError}=await cyberDb.auth.getUser();
+
+    if(authError || !userData.user || userData.user.id!==founderId){
+      alert("سجّل دخول المؤسس أولاً.");
+      return;
+    }
+
+    let title=document.getElementById('mtitle').value.trim();
+    let subject=document.getElementById('msubject').value.trim();
+    let content=document.getElementById('mcontent').value.trim();
    let group=document.getElementById('mgroup').value;
 
     if(!title || !subject){
