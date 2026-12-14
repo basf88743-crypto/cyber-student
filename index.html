@@ -205,6 +205,10 @@ async function addMaterial(){
       subject:subject,
       content:content,
       file_url:null
+   
+phase:document.getElementById('mphase').value,
+material_type:document.getElementById('mtype').value,
+student_group:group
     });
 
     if(error) throw error;
