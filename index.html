@@ -431,7 +431,30 @@ async function studentSignUp() {
   alert(status.textContent);
     }
 }
+async function studentSignIn() {
+  const email = document.getElementById("studentEmail").value.trim();
+  const password = document.getElementById("studentPassword").value;
+  const status = document.getElementById("studentAuthStatus");
 
+  try {
+    const {data, error} = await cyberDb.auth.signInWithPassword({email, password});
+    if (error) throw error;
+    status.textContent = "تم تسجيل الدخول بنجاح: " + data.user.email;
+    alert(status.textContent);
+  } catch (error) {
+    status.textContent = error.message;
+    alert(status.textContent);
+  }
+}
+
+async function studentSignOut() {
+  const {error} = await cyberDb.auth.signOut();
+  if (error) {
+    alert(error.message);
+    return;
+  }
+  document.getElementById("studentAuthStatus").textContent = "تم تسجيل الخروج.";
+ }
 async function founderLogin() {
  try {
   const email = document.getElementById("founderEmail").value.trim();
